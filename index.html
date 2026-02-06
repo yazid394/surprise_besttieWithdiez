@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title>Buat besti doang</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* Bubble Animation */
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(0) scale(0.8);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 420px;
+            padding: 24px 20px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            position: relative;
+            z-index: 10;
+            animation: pop 0.8s ease;
+            margin: 10px;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #7b2cbf;
+            margin-bottom: 12px;
+            font-size: clamp(22px, 5vw, 28px);
+        }
+
+        .emoji {
+            font-size: clamp(42px, 10vw, 56px);
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        #message {
+            margin: 20px 0;
+            font-size: clamp(15px, 4vw, 18px);
+            color: #444;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            animation: fade 0.4s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #9d4edd, #ff758f);
+            color: white;
+            font-size: clamp(14px, 4vw, 16px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        button:hover {
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Photo Section */
+        .photo-box {
+            margin: 15px 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .photo-box img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #9d4edd;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: #fff;
+        }
+
+        .photo-text {
+            font-size: 14px;
+            color: #7b2cbf;
+            font-weight: 600;
+        }
+
+        /* Progress */
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ccc;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #9d4edd;
+            transform: scale(1.2);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-100px) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+                padding: 20px 16px;
+            }
+
+            #message {
+                min-height: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bubble Background -->
+    <div id="bubbles"></div>
+
+    <!-- Main Card -->
+    <div class="card">
+
+        <div class="emoji">💖</div>
+        <h1>nih buat lu yee</h1>
+
+        <!-- Photo Section -->
+        <div class="photo-box">
+            <!-- Ganti src dengan foto sahabat kamu -->
+            <img src="img/alah.jpeg" alt="Foto Sahabat" id="friendPhoto">
+            <p class="photo-text">Dari si Yazid Ganteng</p>
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+        <div id="message"></div>
+
+        <button id="nextBtn">Klik Aku 💫</button>
+
+    </div>
+
+
+    <script>
+
+        /* Messages */
+        const messages = [
+            "Hai Dipittt 🥰",
+            "first time gw bikinin web buat lu 💌",
+            "Terima kasih udh mau jadi besti ge yaa 🤗",
+            "lu itu emang temen yang bener bener teman dah masyaallah banegt✨",
+            "Jangan pernah lupa buat beliin gw dimsum 💪",
+            "di tanggal 6 februari ini semoga ini hari yang bahagia buat lu ya💕",
+            "Semoga yang lu semogakan tersemogakan sisanay bebas dahh 🌈",
+            "jangan lupain gw yaa soalnya gw masih nunggu dimsum dari lu hummzz 💎",
+            "Love You Bestie  💖🎉"
+        ];
+
+        let index = 0;
+
+        const messageBox = document.getElementById("message");
+        const btn = document.getElementById("nextBtn");
+        const progress = document.getElementById("progress");
+
+        /* Create Progress Dots */
+        messages.forEach(() => {
+            const dot = document.createElement("div");
+            dot.classList.add("dot");
+            progress.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll(".dot");
+
+        /* Show Message */
+        function showMessage() {
+            messageBox.style.animation = "none";
+            void messageBox.offsetWidth;
+            messageBox.style.animation = "fade 0.4s ease";
+
+            messageBox.textContent = messages[index];
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i <= index);
+            });
+        }
+
+        showMessage();
+
+        /* Button Click */
+        btn.addEventListener("click", next);
+        btn.addEventListener("touchstart", next);
+
+        function next(e) {
+            e.preventDefault();
+
+            if (index < messages.length - 1) {
+                index++;
+                showMessage();
+            } else {
+                btn.textContent = "Ulangi Lagi 🔄";
+                launchConfetti();
+                index = 0;
+            }
+        }
+
+        /* Confetti Effect */
+        function launchConfetti() {
+            for (let i = 0; i < 90; i++) {
+                const conf = document.createElement("div");
+                conf.classList.add("confetti");
+
+                conf.style.left = Math.random() * 100 + "vw";
+                conf.style.background = randomColor();
+                conf.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+                document.body.appendChild(conf);
+
+                setTimeout(() => conf.remove(), 4500);
+            }
+        }
+
+        function randomColor() {
+            const colors = ["#ff4d6d", "#ffd60a", "#4cc9f0", "#c77dff", "#80ffdb"];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        /* Bubble Background */
+        const bubbleContainer = document.getElementById("bubbles");
+
+        function createBubble() {
+            const bubble = document.createElement("div");
+            bubble.classList.add("bubble");
+
+            const size = Math.random() * 50 + 20;
+
+            bubble.style.width = size + "px";
+            bubble.style.height = size + "px";
+            bubble.style.left = Math.random() * 100 + "vw";
+            bubble.style.animationDuration = 6 + Math.random() * 6 + "s";
+
+            bubbleContainer.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), 12000);
+        }
+
+        setInterval(createBubble, 500);
+
+        /* Prevent Double Zoom on iOS */
+        document.addEventListener('gesturestart', e => e.preventDefault());
+
+    </script>
+
+</body>
+
+</html>
